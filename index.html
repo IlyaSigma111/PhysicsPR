@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Радиоактивное излучение | Природа • Медицина • Техника | Викторина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a1a2a, #030c17);
+            color: #eef4ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* декоративные глоу-сферы */
+        .glow-sphere {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .sphere-1 { width: 50vw; height: 50vw; top: -20vh; right: -10vw; background: #2b7a3e; }
+        .sphere-2 { width: 60vw; height: 60vw; bottom: -30vh; left: -20vw; background: #1e4a7a; }
+        .sphere-3 { width: 40vw; height: 40vw; top: 40%; left: 40%; background: #7a4e2b; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* стеклянные карточки */
+        .glass-card {
+            background: rgba(20, 30, 45, 0.45);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #a0d0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1rem 0 1rem 0;
+            border-left: 4px solid #4ade80;
+            padding-left: 1rem;
+            color: #e0ffd0;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 1rem 0 0.5rem;
+            color: #ffdd99;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            transition: transform 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .info-card:hover { transform: translateY(-5px); background: rgba(0,0,0,0.4); }
+
+        .badge {
+            display: inline-block;
+            background: #2b7a3e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+        }
+        .tab-btn {
+            background: rgba(255,255,255,0.05);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: #4ade80;
+            color: #0a1a2a;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            animation: fade 0.3s;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        .btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: #4ade80;
+            border-color: #4ade80;
+            color: #0a1a2a;
+            font-weight: bold;
+        }
+        .btn-primary:hover { background: #6ee89a; transform: scale(0.97);}
+
+        .quiz-question {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        .option-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 2rem;
+            padding: 0.4rem 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-btn:hover { background: rgba(255,255,255,0.15); }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; }
+        .correct-feedback { color: #a0e6a0; }
+        .wrong-feedback { color: #ffaaaa; }
+        .hint-btn {
+            background: none;
+            border: 1px dashed #ffaa44;
+            margin-top: 0.5rem;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+        }
+        .hint-text {
+            display: none;
+            background: rgba(0,0,0,0.5);
+            padding: 0.6rem;
+            border-radius: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .hint-text.show { display: block; }
+        .joke-badge {
+            background: #ffaa44;
+            color: #1a2a3a;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        /* подвал */
+        .footer {
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="glow-sphere sphere-1"></div>
+<div class="glow-sphere sphere-2"></div>
+<div class="glow-sphere sphere-3"></div>
+
+<div class="container">
+    <!-- ЗАГОЛОВОК -->
+    <div class="glass-card">
+        <h1>☢️ Радиоактивное излучение</h1>
+        <p>В природе · В медицине · В технике — и как это работает</p>
+    </div>
+
+    <!-- ИНТЕРАКТИВНЫЕ ВКЛАДКИ -->
+    <div class="glass-card">
+        <h2>📡 Где мы встречаем радиацию?</h2>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="nature">🌿 В природе</button>
+            <button class="tab-btn" data-tab="medicine">💊 В медицине</button>
+            <button class="tab-btn" data-tab="tech">⚙️ В технике</button>
+        </div>
+
+        <div id="nature" class="tab-content active">
+            <div class="grid-3">
+                <div class="info-card"><span class="badge">ФОН</span>🌍 Естественный радиационный фон: космос, горные породы (уран, торий), радон в воздухе.</div>
+                <div class="info-card"><span class="badge">ПРОДУКТЫ</span>🍌 Бананы содержат калий-40 — радиоактивный изотоп, но доза ничтожно мала.</div>
+                <div class="info-card"><span class="badge">ТЕРМЫ</span>🏞️ Радоновые источники: некоторые термальные воды выделяют радон, используемый в бальнеологии.</div>
+            </div>
+            <p style="margin-top:0.5rem;">✨ Человек постоянно подвергается природному облучению — около 2/3 годовой дозы приходит от естественных источников.</p>
+        </div>
+        <div id="medicine" class="tab-content">
+            <div class="grid-3">
+                <div class="info-card"><span class="badge">ДИАГНОСТИКА</span>🩻 Рентген, КТ, ПЭТ — используют ионизирующее излучение для получения изображений.</div>
+                <div class="info-card"><span class="badge">ТЕРАПИЯ</span>🎗️ Лучевая терапия (гамма-нож, линейные ускорители) уничтожает раковые клетки.</div>
+                <div class="info-card"><span class="badge">СТЕРИЛИЗАЦИЯ</span>🧪 Гамма-излучением стерилизуют медицинские инструменты и перевязочные материалы.</div>
+            </div>
+            <p>🧬 Изотопы (йод-131, технеций-99м) используются для диагностики щитовидной железы и сканирования органов.</p>
+        </div>
+        <div id="tech" class="tab-content">
+            <div class="grid-3">
+                <div class="info-card"><span class="badge">ЭНЕРГЕТИКА</span>⚛️ Атомные электростанции (АЭС) — управляемая цепная реакция деления урана.</div>
+                <div class="info-card"><span class="badge">ДЕФЕКТОСКОПИЯ</span>🔍 Гамма-дефектоскопы проверяют сварные швы трубопроводов без разрушения.</div>
+                <div class="info-card"><span class="badge">РАДИОМИКРОФОН</span>🔋 Бета-вольтаические батареи — долговечные источники питания для космических аппаратов.</div>
+            </div>
+            <p>🛡️ Также радиацию применяют для облучения продуктов (увеличение срока хранения) и борьбы с вредителями.</p>
+        </div>
+    </div>
+
+    <!-- ВИКТОРИНА (16 вопросов) -->
+    <div class="glass-card" id="quiz-section">
+        <h2>🎯 Проверь себя: викторина</h2>
+        <p>15 серьёзных вопросов + 1 шутка про Алексея Рылова 😄</p>
+        <div id="quizContainer"></div>
+        <div id="quizFeedback" style="margin-top: 1rem;"></div>
+        <button id="checkQuizBtn" class="btn btn-primary" style="margin-top:1rem;">✅ Проверить все ответы</button>
+        <button id="resetQuizBtn" class="btn" style="margin-top:0.5rem;">🔄 Сбросить</button>
+    </div>
+</div>
+
+<!-- ПОДВАЛ С ПОДПИСЬЮ -->
+<div class="footer">
+    🌟 Готовили Гульков и Рылов
+</div>
+
+<script>
+    // 15 обычных вопросов + 1 шуточный про Алексея
+    const quizQuestions = [
+        { text: "Какой тип излучения представляет собой поток ядер гелия?", options: ["Альфа-излучение", "Бета-излучение", "Гамма-излучение", "Нейтронное"], correct: 0, hint:"α-частицы — это ядра гелия-4, состоят из 2 протонов и 2 нейтронов." },
+        { text: "Какой вид излучения обладает наибольшей проникающей способностью?", options: ["Альфа", "Бета", "Гамма", "Все одинаковы"], correct: 2, hint:"Гамма-кванты — электромагнитное излучение с очень короткой длиной волны." },
+        { text: "Какой природный газ является источником радона в жилых помещениях?", options: ["Кислород", "Азот", "Радон-222", "Углекислый газ"], correct: 2, hint:"Радон выделяется из почвы и строительных материалов, накапливается в подвалах." },
+        { text: "Для чего в медицине используют изотоп йод-131?", options: ["Лечение переломов", "Диагностика щитовидной железы", "Рентген лёгких", "УЗИ"], correct: 1, hint:"Йод накапливается в щитовидной железе, поэтому его радиоактивный изотоп помогает визуализировать орган." },
+        { text: "Какой метод лечения рака использует ионизирующее излучение для уничтожения опухоли?", options: ["Химиотерапия", "Лучевая терапия", "Гормонотерапия", "Криотерапия"], correct: 1, hint:"Радиотерапия — облучение опухоли с минимальным повреждением здоровых тканей." },
+        { text: "Что такое период полураспада?", options: ["Время распада всех атомов", "Время, за которое распадается половина атомов", "Время жизни одного атома", "Время активации изотопа"], correct: 1, hint:"T₁/₂ — время, за которое количество радиоактивного вещества уменьшается вдвое." },
+        { text: "Какой прибор измеряет мощность дозы ионизирующего излучения?", options: ["Термометр", "Дозиметр", "Барометр", "Спектрометр"], correct: 1, hint:"Дозиметры (например, бытовые) показывают уровень радиации в мкЗв/ч." },
+        { text: "Какую пищу используют для демонстрации естественной радиоактивности?", options: ["Хлеб", "Бананы", "Яблоки", "Мясо"], correct: 1, hint:"Калий-40 содержится в бананах, их активность легко зарегистрировать счётчиком Гейгера." },
+        { text: "Как называется неразрушающий контроль сварных швов с помощью гамма-излучения?", options: ["Магнитная дефектоскопия", "Радиографический контроль", "Ультразвук", "Визуальный осмотр"], correct: 1, hint:"Гамма-дефектоскопия — просвечивание деталей изотопами (кобальт-60, иридий-192)." },
+        { text: "Какой тип излучения используют в радиоизотопных термоэлектрических генераторах (РТГ) для космических аппаратов?", options: ["Альфа", "Бета", "Гамма", "Все сразу"], correct: 1, hint:"Бета-излучение превращается в тепло, а затем в электричество (бета-вольтаика)." },
+        { text: "Какая ткань человека наиболее чувствительна к радиации?", options: ["Кости", "Мышцы", "Кроветворная система", "Кожа"], correct: 2, hint:"Костный мозг и лимфоидная ткань сильно поражаются при облучении → лучевая болезнь." },
+        { text: "Как называется защита от альфа-частиц?", options: ["Свинцовая пластина", "Лист бумаги", "Толстый бетон", "Вода"], correct: 1, hint:"Альфа-частицы задерживаются даже обычным листом бумаги или слоем воздуха в несколько см." },
+        { text: "Какой природный элемент чаще всего используется в ядерной энергетике?", options: ["Плутоний", "Уран-235", "Торий", "Радий"], correct: 1, hint:"Уран-235 способен поддерживать цепную ядерную реакцию деления на АЭС." },
+        { text: "Какой медицинский аппарат создаёт трёхмерное изображение внутренних органов с помощью рентгеновского излучения?", options: ["МРТ", "КТ (компьютерный томограф)", "УЗИ", "ЭКГ"], correct: 1, hint:"Компьютерная томография использует рентгеновские лучи для послойных снимков." },
+        { text: "Что означает знак ☢?", options: ["Осторожно, ядовито", "Радиационная опасность", "Биологическая угроза", "Высокое напряжение"], correct: 1, hint:"Международный символ — трилистник, предупреждает о радиоактивных веществах." },
+        // Шуточный вопрос про Алексея Рылова
+        { text: "Алексей Рылов после прохождения лучевой терапии стал светиться в темноте, как радий.", options: ["Правда", "Ложь"], correct: 1, hint:"Шутка! Люди не светятся после облучения. Но ответ для смеха — «Ложь» 😄", isJoke: true }
+    ];
+
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+    let quizChecked = false;
+
+    function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        quizQuestions.forEach((q, idx) => {
+            const isJoke = q.isJoke || false;
+            const jokeBadge = isJoke ? '<span class="joke-badge">😂 Шутка</span>' : '';
+            const div = document.createElement("div");
+            div.className = "quiz-question";
+            div.innerHTML = `
+                <div><strong>${idx+1}. ${q.text} ${jokeBadge}</strong></div>
+                <div class="options" id="options-${idx}"></div>
+                <div class="feedback" id="feedback-${idx}"></div>
+                <button class="hint-btn" data-idx="${idx}">📖 Подсказка</button>
+                <div class="hint-text" id="hint-${idx}">💡 ${q.hint}</div>
+            `;
+            container.appendChild(div);
+
+            const optionsDiv = div.querySelector(`.options`);
+            q.options.forEach((opt, optIdx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = opt;
+                btn.dataset.idx = idx;
+                btn.dataset.opt = optIdx;
+                btn.addEventListener("click", () => {
+                    if (quizChecked) return;
+                    userAnswers[idx] = optIdx;
+                    const feedbackDiv = div.querySelector(`.feedback`);
+                    feedbackDiv.innerHTML = `<span class="correct-feedback">✅ Выбран ответ: ${opt}. Нажмите «Проверить все» для оценки.</span>`;
+                });
+                optionsDiv.appendChild(btn);
+            });
+
+            const hintBtn = div.querySelector(".hint-btn");
+            const hintDiv = div.querySelector(".hint-text");
+            hintBtn.addEventListener("click", () => {
+                hintDiv.classList.toggle("show");
+            });
+        });
+    }
+
+    function checkAllAnswers() {
+        let correctCount = 0;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            const q = quizQuestions[i];
+            const user = userAnswers[i];
+            const isCorrect = (user === q.correct);
+            if (user !== null && isCorrect) correctCount++;
+            const fbDiv = document.getElementById(`feedback-${i}`);
+            if (user === null) {
+                fbDiv.innerHTML = `<span class="wrong-feedback">❌ Нет ответа. Правильно: ${q.options[q.correct]}</span>`;
+            } else if (isCorrect) {
+                fbDiv.innerHTML = `<span class="correct-feedback">✅ Верно! ${q.options[q.correct]}</span>`;
+            } else {
+                fbDiv.innerHTML = `<span class="wrong-feedback">❌ Неверно. Правильный ответ: ${q.options[q.correct]}</span>`;
+            }
+        }
+        const total = quizQuestions.length;
+        const percent = Math.round(correctCount/total*100);
+        let msg = "";
+        if (percent >= 80) msg = "🎉 Блестяще! Вы знаток радиации и шутку оценили 😄";
+        else if (percent >= 60) msg = "👍 Хорошо! Повторите типы излучений и применение в медицине.";
+        else msg = "📚 Попробуйте ещё раз, внимательно читайте подсказки.";
+        document.getElementById("quizFeedback").innerHTML = `<div class="glass-card" style="padding:1rem; text-align:center;">✅ Верно: ${correctCount}/${total} (${percent}%)<br>${msg}</div>`;
+        quizChecked = true;
+    }
+
+    function resetQuiz() {
+        userAnswers = new Array(quizQuestions.length).fill(null);
+        quizChecked = false;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            const fbDiv = document.getElementById(`feedback-${i}`);
+            if (fbDiv) fbDiv.innerHTML = "";
+            const hintDiv = document.getElementById(`hint-${i}`);
+            if (hintDiv) hintDiv.classList.remove("show");
+        }
+        document.getElementById("quizFeedback").innerHTML = "";
+        renderQuiz();
+    }
+
+    // вкладки
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const tabId = btn.dataset.tab;
+            document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+        });
+    });
+
+    renderQuiz();
+    document.getElementById("checkQuizBtn").addEventListener("click", checkAllAnswers);
+    document.getElementById("resetQuizBtn").addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
